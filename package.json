@@ -1,0 +1,53 @@
+{
+    "name": "@patchmetric/mcp-bridge",
+    "version": "0.1.0",
+    "description": "Local MCP bridge for PatchMetric teams with end-to-end encryption: decrypts and encrypts inventory fields on your machine.",
+    "license": "MIT",
+    "author": "Jason Talge",
+    "homepage": "https://patchmetric.de",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/JayTalge/patchmetric-mcp-bridge.git"
+    },
+    "keywords": [
+        "mcp",
+        "patchmetric",
+        "end-to-end-encryption",
+        "model-context-protocol"
+    ],
+    "type": "module",
+    "bin": {
+        "patchmetric-mcp-bridge": "dist/cli.js"
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "LICENSE"
+    ],
+    "engines": {
+        "node": ">=20"
+    },
+    "scripts": {
+        "build": "node build.mjs",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run",
+        "check": "npm run typecheck && npm run test && npm run build",
+        "prepublishOnly": "npm run check"
+    },
+    "dependencies": {
+        "@modelcontextprotocol/sdk": "1.32.2"
+    },
+    "devDependencies": {
+        "@types/node": "22.20.5",
+        "esbuild": "0.28.2",
+        "typescript": "6.0.3",
+        "vitest": "5.1.0"
+    },
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
+    "bugs": {
+        "url": "https://github.com/JayTalge/patchmetric-mcp-bridge/issues"
+    }
+}
